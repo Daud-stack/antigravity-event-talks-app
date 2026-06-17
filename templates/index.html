@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Explorer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <!-- Background decorative blur circles -->
+    <div class="bg-blur blur-1"></div>
+    <div class="bg-blur blur-2"></div>
+    <div class="bg-blur blur-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-container">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 id="app-title">BigQuery Release Notes</h1>
+                    <p class="subtitle">Stay updated with the latest Google Cloud BigQuery changes</p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button id="refresh-btn" class="btn btn-primary">
+                    <svg id="spinner-icon" class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 4V1L8 5L12 9V6C15.31 6 18 8.69 18 12C18 13.49 17.45 14.85 16.55 15.9L17.96 17.31C19.24 15.86 20 13.99 20 12C20 7.58 16.42 4 12 4ZM6.04 8.1L4.63 6.69C3.36 8.14 2.6 10.01 2.6 12C2.6 16.42 6.18 20 10.6 20V17C7.29 17 4.6 14.31 4.6 11.9C4.6 10.51 5.15 9.15 6.04 8.1L6.04 8.1Z" fill="currentColor"/>
+                    </svg>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Layout -->
+        <div class="main-layout">
+            <!-- Feed Pane -->
+            <section class="feed-pane">
+                <div class="pane-header">
+                    <h2>Updates Feed</h2>
+                    <span id="notes-count" class="badge">0 updates</span>
+                </div>
+                <div id="notes-list" class="notes-list">
+                    <!-- Loading Skeleton -->
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+            </section>
+
+            <!-- Tweet Composer Pane -->
+            <aside class="composer-pane">
+                <div class="pane-header">
+                    <h2>Tweet Composer</h2>
+                </div>
+                <div class="composer-card">
+                    <div class="composer-info">
+                        <p class="info-text">Select any release note on the left to auto-populate the tweet.</p>
+                    </div>
+                    <div class="selected-note-preview" id="selected-preview" style="display: none;">
+                        <span class="preview-label">Selected Update:</span>
+                        <h4 id="preview-title">Update Title</h4>
+                        <span id="preview-date" class="preview-date">June 17, 2026</span>
+                    </div>
+                    <div class="textarea-container">
+                        <textarea id="tweet-text" placeholder="Type your tweet here or select a release note to generate one..." maxlength="280"></textarea>
+                        <div class="char-counter">
+                            <span id="char-count">0</span>/280
+                        </div>
+                    </div>
+                    <div class="composer-actions">
+                        <button id="tweet-btn" class="btn btn-success" disabled>
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                            <span>Share on X</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Error/Notification Toast -->
+    <div id="toast" class="toast">
+        <span id="toast-message">Message here</span>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
